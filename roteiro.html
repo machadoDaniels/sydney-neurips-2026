@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sydney · o que fazer (opções)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#f6f7fb;--fg:#15233b;--muted:#5d6b86;--card:#fff;--line:#dfe4ef;--acc:#0b6cf0;
+--cidade:#7c3fc9;--praia:#0aa3b8;--trilha:#2e8b57;--surf:#e07b00;--noite:#c2417f;--dia:#6b7280}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1626;--fg:#e8edf8;--muted:#9fb0cf;--card:#18223a;--line:#2a3757;--acc:#6aa5ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:grid;gap:24px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0;line-height:1.15}
+h2{margin:0;font-size:1.3rem} h3{margin:.2rem 0 .4rem;font-size:1.1rem}
+.lede{color:var(--muted);max-width:70ch;margin:.4rem 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem}
+#mapa{height:460px;border-radius:14px;border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.hl{outline:3px solid var(--acc)}
+figure{margin:0;position:relative}
+figure img{display:block;width:100%;height:190px;object-fit:cover}
+figcaption{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:.68rem;padding:2px 7px;border-radius:6px}
+figcaption a{color:#fff}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body p{margin:0} .dica{font-size:.92rem;color:var(--muted)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.9rem}
+dt{color:var(--muted)} dd{margin:0}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;border-radius:6px;padding:2px 8px}
+.t-cidade{background:var(--cidade)} .t-praia{background:var(--praia)} .t-trilha{background:var(--trilha)}
+.t-surf{background:var(--surf)} .t-noite{background:var(--noite)} .t-dia{background:var(--dia)}
+.ver{margin-top:auto;align-self:flex-start;border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.pin{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pin.casa{background:#111} .pin.icc{background:#c0392b}
+.dia{display:grid;grid-template-columns:140px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.data{font-weight:700;color:var(--acc)} .dia p{margin:.2rem 0} .links{font-size:.88rem}
+@media(max-width:600px){.dia{grid-template-columns:1fr}}
+.nota{font-size:.85rem;color:var(--muted)}
+.leaflet-popup-content{font:14px/1.4 system-ui}
+</style></head><body><div class="wrap">
+<header>
+<h1>Sydney: o que fazer</h1>
+<p class="lede">Opções de passeio, praia, surf, trilha e noite para os dias livres, sem agenda fixa. Escolham o que combina, e eu monto os dias depois. O mapa mostra tudo; o ponto preto é a hospedagem e o vermelho é o ICC.</p>
+<div class="facts">
+<span class="fact">Hospedagem: North Sydney (3 a 16/dez)</span>
+<span class="fact">NeurIPS no ICC: 6 a 12/dez</span>
+<span class="fact">Dezembro = verão, praia cheia</span>
+<span class="fact">Transporte: Opal ou cartão sem contato</span>
+</div></header>
+<section><div id="mapa" aria-label="Mapa de Sydney com os passeios"></div>
+<p class="nota">Tempos de trajeto são estimativas a partir de North Sydney por transporte público; confira na hora no app Transport NSW (TripView) ou no Google Maps.</p></section>
+<section style="display:grid;gap:14px"><h2>Sugestão de dias</h2>
+<p class="nota">É uma proposta com todas as opções encaixadas. Troquem à vontade: nada está reservado.</p>
+<div class="dia"><div class="data">Qui 3/dez</div><div><h3>Chegada</h3><p>Pousa às 06:50, check-in da hospedagem só à tarde. Dia leve por causa do cansaço da viagem.</p><p class="links"><a href="#luna">Luna Park e Milsons Point (do lado de casa)</a> · <a href="#bridge">Harbour Bridge: a pé ou BridgeClimb</a></p></div></div>
+<div class="dia"><div class="data">Sex 4/dez</div><div><h3>Porto e Opera House</h3><p>Balsa de Circular Quay até Taronga (12 min), trilha em Bradleys Head, volta de balsa e fim de tarde na Opera House e no Jardim Botânico.</p><p class="links"><a href="#balsas">Passeio de balsa pelo porto (Circular Quay)</a> · <a href="#taronga">Taronga Zoo (vista do skyline) e trilha Bradleys Head</a> · <a href="#opera">Opera House + Circular Quay + Royal Botanic Garden</a></p></div></div>
+<div class="dia"><div class="data">Sáb 5/dez</div><div><h3>Praias do leste</h3><p>Balsa até Watsons Bay de manhã, ônibus até Bondi, trilha Bondi-Coogee e mergulho em Coogee. Dia pesado: se cansar, pule Watsons Bay.</p><p class="links"><a href="#watsons">Watsons Bay + The Gap (falésias) + fish and chips</a> · <a href="#bondi">Bondi Beach + piscina Bondi Icebergs</a> · <a href="#b2c">Trilha costeira Bondi → Coogee (6 km)</a> · <a href="#coogee">Coogee Beach</a></p></div></div>
+<div class="dia"><div class="data">Dom 6/dez</div><div><h3>Início da conferência</h3><p>Retirar crachá e se localizar no ICC. À noite, Darling Harbour e Barangaroo, que ficam ao lado.</p><p class="links"><a href="#darling">Darling Harbour e Barangaroo à noite</a></p></div></div>
+<div class="dia"><div class="data">Seg 7 a Sex 11/dez</div><div><h3>Noites depois da conferência</h3><p>Uma saída por noite, no ritmo de vocês: Fish Market no almoço (Ter), Newtown (Qua), Kings Cross e Oxford Street (Qui), Abercrombie (Sex).</p><p class="links"><a href="#fish">Sydney Fish Market (almoço de frutos do mar)</a> · <a href="#newtown">Newtown (King Street): bares, música e comida</a> · <a href="#kingscross">Kings Cross, Darlinghurst e Oxford Street</a> · <a href="#abercrombie">The Abercrombie (bar/balada 24h na Broadway)</a></p></div></div>
+<div class="dia"><div class="data">Sáb 12/dez</div><div><h3>Último dia de conferência</h3><p>À noite, sessão de surf no Urbnsurf para fechar (reserve antes; fica a ~50 min do centro).</p><p class="links"><a href="#urbnsurf">Urbnsurf: piscina de ondas (surf à noite)</a></p></div></div>
+<div class="dia"><div class="data">Dom 13/dez</div><div><h3>Manly</h3><p>Balsa até Manly, praia, Shelly Beach para snorkel e, se der tempo, Freshwater ou Queenscliff para surf.</p><p class="links"><a href="#manly">Balsa para Manly + praia de Manly</a> · <a href="#shelly">Shelly Beach (snorkel) a 15 min a pé de Manly</a> · <a href="#freshwater">Freshwater e Queenscliff (surf perto de Manly)</a></p></div></div>
+<div class="dia"><div class="data">Seg 14/dez</div><div><h3>Blue Mountains</h3><p>Primeiro trem para Katoomba (~2 h), Three Sisters e Scenic World. Dia útil é mais vazio.</p><p class="links"><a href="#bluemtn">Blue Mountains: Three Sisters e Scenic World</a></p></div></div>
+<div class="dia"><div class="data">Ter 15/dez</div><div><h3>Dia de surf e cavalo</h3><p>Maroubra ou Cronulla de manhã (aula de surf), cavalgada em Centennial Park à tarde. Royal National Park é a alternativa, mas funciona melhor com carro.</p><p class="links"><a href="#maroubra">Maroubra Beach (surf forte)</a> · <a href="#cronulla">Cronulla Beach (trem direto do centro)</a> · <a href="#cavalo">Cavalgada em Centennial Park</a> · <a href="#rnp">Royal National Park: Wattamolla e trilha costeira</a></p></div></div>
+<div class="dia"><div class="data">Qua 16/dez</div><div><h3>Volta</h3><p>Voo às 15:50. Check-out e saída para o aeroporto cedo; manhã leve perto de casa (Luna Park, ponte a pé) se der tempo.</p><p class="links"><a href="#luna">Luna Park e Milsons Point (do lado de casa)</a> · <a href="#bridge">Harbour Bridge: a pé ou BridgeClimb</a></p></div></div>
+</section>
+<section style="display:grid;gap:14px"><h2>Opções</h2>
+<div class="chips" id="chips"><button class="chip on" data-cat="todos">Tudo</button><button class="chip" data-cat="cidade">Cidade</button><button class="chip" data-cat="praia">Praias</button><button class="chip" data-cat="trilha">Trilhas</button><button class="chip" data-cat="surf">Surf</button><button class="chip" data-cat="noite">Noite</button><button class="chip" data-cat="dia">Bate-volta</button></div>
+<div class="grid" id="grid">
+<article class="card" id="opera" data-cat="cidade" data-id="opera">
+<figure><img src="imagens-roteiro/opera.jpg" alt="Opera House + Circular Quay + Royal Botanic Garden" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg">Benh LIEU SONG (Flickr)</a> · CC BY-SA 4.0</figcaption></figure>
+<div class="body">
+<span class="tag t-cidade">Cidade</span>
+<h3>Opera House + Circular Quay + Royal Botanic Garden</h3>
+<p>O básico que vale: sair em Circular Quay, ver a Opera House, caminhar pelo Jardim Botânico até Mrs Macquarie&#x27;s Chair e voltar pelo The Rocks. Dá meio dia e fica perto de onde vocês estão.</p>
+<dl><dt>Como ir</dt><dd>~10 min de trem até Circular Quay (ou a pé pela Harbour Bridge, ~35 min)</dd><dt>Custo</dt><dd>grátis (fora)</dd></dl>
+<p class="dica"><b>Dica:</b> Fim de tarde é a melhor luz. Bar Opera Bar para um drink com vista (caro, mas é o ponto).</p>
+<button class="ver" data-id="opera">Ver no mapa</button>
+</div></article>
+<article class="card" id="bridge" data-cat="cidade" data-id="bridge">
+
+<div class="body">
+<span class="tag t-cidade">Cidade</span>
+<h3>Harbour Bridge: a pé ou BridgeClimb</h3>
+<p>A pé pela ponte é grátis e vocês já dormem do lado norte. Dá para atravessar no caminho para a cidade. Subir no arco (BridgeClimb) é o passeio mais caro da lista; só vale se sobrar orçamento.</p>
+<dl><dt>Como ir</dt><dd>a pé de North Sydney, ~20 min até o início da ponte (Milsons Point)</dd><dt>Custo</dt><dd>travessia a pé grátis; BridgeClimb é caro (reservar antes)</dd></dl>
+<p class="dica"><b>Dica:</b> Atravessar a ponte de manhã cedo, com o sol pelas costas, rende as melhores fotos.</p>
+<button class="ver" data-id="bridge">Ver no mapa</button>
+</div></article>
+<article class="card" id="balsas" data-cat="cidade" data-id="balsas">
+<figure><img src="imagens-roteiro/ferry.jpg" alt="Passeio de balsa pelo porto (Circular Quay)" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Freshwater_class_ferry_MV_Narrabeen.jpg">State Transport Regions</a> · CC BY-SA 4.0</figcaption></figure>
+<div class="body">
+<span class="tag t-cidade">Cidade</span>
+<h3>Passeio de balsa pelo porto (Circular Quay)</h3>
+<p>As balsas verdes e creme são transporte público e passeio ao mesmo tempo. Dá para ligar Manly, Watsons Bay, Taronga e Darling Harbour sem pagar tour.</p>
+<dl><dt>Como ir</dt><dd>~10 min de trem até Circular Quay; balsas saem dos cais 2 a 5</dd><dt>Custo</dt><dd>~A$ 9 a 10 por trecho (Opal ou cartão sem contato)</dd></dl>
+<p class="dica"><b>Dica:</b> Compre nada: encoste o cartão de crédito sem contato na entrada e na saída.</p>
+<button class="ver" data-id="balsas">Ver no mapa</button>
+</div></article>
+<article class="card" id="manly" data-cat="praia" data-id="manly">
+<figure><img src="imagens-roteiro/manly.jpg" alt="Balsa para Manly + praia de Manly" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:2020-10-24_Manly_Beach_10.jpg">Maksym Kozlenko</a> · CC BY-SA 4.0</figcaption></figure>
+<div class="body">
+<span class="tag t-praia">Praias</span>
+<h3>Balsa para Manly + praia de Manly</h3>
+<p>A balsa é o melhor passeio barato da cidade: vira um cruzeiro pela baía, passa pela Opera House. Em Manly há praia longa de surf, rua de bares (The Corso) e praia calma do lado da baía.</p>
+<dl><dt>Como ir</dt><dd>~25 min de balsa saindo de Circular Quay (balsa F1)</dd><dt>Custo</dt><dd>~A$ 9 a 10 por trecho (Opal ou cartão sem contato)</dd></dl>
+<p class="dica"><b>Dica:</b> Sentar à direita na saída do cais para ver a Opera House. Aula de surf em Manly para iniciantes é fácil de achar.</p>
+<button class="ver" data-id="manly">Ver no mapa</button>
+</div></article>
+<article class="card" id="shelly" data-cat="praia" data-id="shelly">
+<figure><img src="imagens-roteiro/shelly.jpg" alt="Shelly Beach (snorkel) a 15 min a pé de Manly" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Looking_over_Shelly_Beach_and_Cabbage_Tree_Bay_in_Sydney.jpg">Hardlinerr</a> · CC BY-SA 4.0</figcaption></figure>
+<div class="body">
+<span class="tag t-praia">Praias</span>
+<h3>Shelly Beach (snorkel) a 15 min a pé de Manly</h3>
+<p>Enseada protegida com reserva marinha. Água calma para nadar e fazer snorkel, bem menos gente que Bondi. Combina com o dia de Manly.</p>
+<dl><dt>Como ir</dt><dd>a pé de Manly Wharf, ~20 min pela orla</dd><dt>Custo</dt><dd>grátis (leve máscara se tiver)</dd></dl>
+<p class="dica"><b>Dica:</b> Vá cedo: depois das 11h lota em dia de calor.</p>
+<button class="ver" data-id="shelly">Ver no mapa</button>
+</div></article>
+<article class="card" id="bondi" data-cat="praia" data-id="bondi">
+<figure><img src="imagens-roteiro/bondi.jpg" alt="Bondi Beach + piscina Bondi Icebergs" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Bondi_Beach_--_2019_--_2349.jpg">Dietmar Rabich</a> · CC BY-SA 4.0</figcaption></figure>
+<div class="body">
+<span class="tag t-praia">Praias</span>
+<h3>Bondi Beach + piscina Bondi Icebergs</h3>
+<p>A praia mais famosa do país. Em dezembro enche, então chegue antes das 9h. A piscina de pedra do Icebergs é boa para quem prefere água calma. Dá para fazer aula de surf de 2 horas.</p>
+<dl><dt>Como ir</dt><dd>~50 min: trem até Bondi Junction + ônibus 333</dd><dt>Custo</dt><dd>transporte ~A$ 4 a 9; aula de surf em grupo ~A$ 85</dd></dl>
+<p class="dica"><b>Dica:</b> Bandeiras vermelha e amarela: nade só entre elas. Corrente forte em Bondi é comum.</p>
+<button class="ver" data-id="bondi">Ver no mapa</button>
+</div></article>
+<article class="card" id="b2c" data-cat="trilha" data-id="b2c">
+<figure><img src="imagens-roteiro/bondi_coogee.jpg" alt="Trilha costeira Bondi → Coogee (6 km)" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Bondi_To_Bronte_Coastal_Walk_--_2019_--_2358.jpg">Dietmar Rabich</a> · CC BY-SA 4.0</figcaption></figure>
+<div class="body">
+<span class="tag t-trilha">Trilhas</span>
+<h3>Trilha costeira Bondi → Coogee (6 km)</h3>
+<p>Caminho pelas falésias passando por Tamarama, Bronte e Clovelly, com piscinas de pedra para mergulhar no meio. É o passeio a pé mais bonito da cidade e dá para parar em praias no caminho.</p>
+<dl><dt>Como ir</dt><dd>~2 a 2h30 caminhando; ônibus de volta de Coogee ao centro</dd><dt>Custo</dt><dd>grátis</dd></dl>
+<p class="dica"><b>Dica:</b> Comece em Bondi de manhã com o sol nas costas e termine em Coogee com almoço e mergulho.</p>
+<button class="ver" data-id="b2c">Ver no mapa</button>
+</div></article>
+<article class="card" id="coogee" data-cat="praia" data-id="coogee">
+<figure><img src="imagens-roteiro/coogee.jpg" alt="Coogee Beach" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Coogee_Beach_NSW.jpg">Simposydney</a> · CC BY-SA 4.0</figcaption></figure>
+<div class="body">
+<span class="tag t-praia">Praias</span>
+<h3>Coogee Beach</h3>
+<p>Baía mais protegida que Bondi, bares e clima jovem de mochileiro. Boa para terminar a trilha costeira.</p>
+<dl><dt>Como ir</dt><dd>~55 min de ônibus do centro</dd><dt>Custo</dt><dd>grátis</dd></dl>
+<p class="dica"><b>Dica:</b> Pavilion de Coogee tem rooftop para fim de tarde.</p>
+<button class="ver" data-id="coogee">Ver no mapa</button>
+</div></article>
+<article class="card" id="watsons" data-cat="praia" data-id="watsons">
+<figure><img src="imagens-roteiro/watsons.jpg" alt="Watsons Bay + The Gap (falésias) + fish and chips" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:The_Gap,_Watsons_Bay,_Sydney,_2021.jpg">Leoxiong</a> · CC BY-SA 4.0</figcaption></figure>
+<div class="body">
+<span class="tag t-praia">Praias</span>
+<h3>Watsons Bay + The Gap (falésias) + fish and chips</h3>
+<p>Vista de falésia sobre o oceano, caminhada fácil até South Head e fish and chips na beira do cais. Dia calmo e bonito, de balsa.</p>
+<dl><dt>Como ir</dt><dd>~25 min de balsa de Circular Quay até Watsons Bay</dd><dt>Custo</dt><dd>balsa ~A$ 9 a 10</dd></dl>
+<p class="dica"><b>Dica:</b> Combina com Bondi: balsa até Watsons Bay de manhã, ônibus até Bondi à tarde.</p>
+<button class="ver" data-id="watsons">Ver no mapa</button>
+</div></article>
+<article class="card" id="taronga" data-cat="cidade" data-id="taronga">
+<figure><img src="imagens-roteiro/taronga.jpg" alt="Taronga Zoo (vista do skyline) e trilha Bradleys Head" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sydney_Harbour_viewed_from_Taronga_Zoo.jpg">Fin 22</a> · CC BY-SA 4.0</figcaption></figure>
+<div class="body">
+<span class="tag t-cidade">Cidade</span>
+<h3>Taronga Zoo (vista do skyline) e trilha Bradleys Head</h3>
+<p>Canguru, coala e uma das melhores vistas da cidade. Se não quiser pagar o zoo, a trilha da orla em Bradleys Head tem vista boa e é grátis.</p>
+<dl><dt>Como ir</dt><dd>~12 min de balsa (F2) de Circular Quay</dd><dt>Custo</dt><dd>ingresso do zoo ~A$ 50 a 60; trilha de graça</dd></dl>
+<p class="dica"><b>Dica:</b> Bom para dia nublado ou de chuva fraca.</p>
+<button class="ver" data-id="taronga">Ver no mapa</button>
+</div></article>
+<article class="card" id="bluemtn" data-cat="dia" data-id="bluemtn">
+<figure><img src="imagens-roteiro/bluemtn.jpg" alt="Blue Mountains: Three Sisters e Scenic World" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Three_Sisters,_Blue_Mountains_(1).jpg">Alicia Brogan (Ali b at English Wikipedia)</a> · CC BY-SA 3.0</figcaption></figure>
+<div class="body">
+<span class="tag t-dia">Bate-volta</span>
+<h3>Blue Mountains: Three Sisters e Scenic World</h3>
+<p>O bate-volta clássico: mirantes enormes, floresta, trilhas e o bondinho mais inclinado do mundo. Fica mais fresco que a cidade em dia quente.</p>
+<dl><dt>Como ir</dt><dd>~2 h de trem (Central → Katoomba); dia inteiro</dd><dt>Custo</dt><dd>trem ~A$ 9 a 10 por dia no fim de semana; Scenic World ~A$ 64</dd></dl>
+<p class="dica"><b>Dica:</b> Pegue o primeiro trem da manhã. Dia útil é mais vazio.</p>
+<button class="ver" data-id="bluemtn">Ver no mapa</button>
+</div></article>
+<article class="card" id="rnp" data-cat="dia" data-id="rnp">
+
+<div class="body">
+<span class="tag t-dia">Bate-volta</span>
+<h3>Royal National Park: Wattamolla e trilha costeira</h3>
+<p>Parque nacional com praia, lagoa e falésias a sul da cidade. Mais natureza e menos gente. Funciona melhor com carro alugado.</p>
+<dl><dt>Como ir</dt><dd>~1h30 a 2 h (trem + ônibus/carro); dia inteiro</dd><dt>Custo</dt><dd>taxa de entrada de carro; sem carro, mais lento</dd></dl>
+<p class="dica"><b>Dica:</b> Sem carro, a opção prática é a trilha costeira Bundeena a Otford ou um tour.</p>
+<button class="ver" data-id="rnp">Ver no mapa</button>
+</div></article>
+<article class="card" id="cronulla" data-cat="praia" data-id="cronulla">
+
+<div class="body">
+<span class="tag t-praia">Praias</span>
+<h3>Cronulla Beach (trem direto do centro)</h3>
+<p>Praia de surf de verdade com trem direto, mais local e menos turística. Bom para quem quer surfar sem a multidão de Bondi.</p>
+<dl><dt>Como ir</dt><dd>~1 h de trem direto</dd><dt>Custo</dt><dd>~A$ 5 a 9</dd></dl>
+<p class="dica"><b>Dica:</b> Dia de semana é bem mais tranquilo.</p>
+<button class="ver" data-id="cronulla">Ver no mapa</button>
+</div></article>
+<article class="card" id="maroubra" data-cat="surf" data-id="maroubra">
+
+<div class="body">
+<span class="tag t-surf">Surf</span>
+<h3>Maroubra Beach (surf forte)</h3>
+<p>Berço do surf em NSW, com onda forte e cultura de surf de verdade (a Time Out cita Kelly Slater entre os surfistas da praia). Ondas fortes, não é para iniciante sem aula.</p>
+<dl><dt>Como ir</dt><dd>~50 min de ônibus do centro</dd><dt>Custo</dt><dd>grátis; aluguel de prancha ~A$ 20+</dd></dl>
+<p class="dica"><b>Dica:</b> Piscina Mahon Pool ao norte da praia é boa para quem não quer enfrentar a onda.</p>
+<button class="ver" data-id="maroubra">Ver no mapa</button>
+</div></article>
+<article class="card" id="freshwater" data-cat="surf" data-id="freshwater">
+
+<div class="body">
+<span class="tag t-surf">Surf</span>
+<h3>Freshwater e Queenscliff (surf perto de Manly)</h3>
+<p>Freshwater é onde o surf entrou na Austrália em 1914. Ondas regulares e ambiente tranquilo. Queenscliff tem bom surf e trilhas curtas.</p>
+<dl><dt>Como ir</dt><dd>~15 min de ônibus ou a pé de Manly</dd><dt>Custo</dt><dd>grátis</dd></dl>
+<p class="dica"><b>Dica:</b> Dá para somar com o dia de Manly e Shelly Beach.</p>
+<button class="ver" data-id="freshwater">Ver no mapa</button>
+</div></article>
+<article class="card" id="urbnsurf" data-cat="surf" data-id="urbnsurf">
+
+<div class="body">
+<span class="tag t-surf">Surf</span>
+<h3>Urbnsurf: piscina de ondas (surf à noite)</h3>
+<p>Parque de ondas artificiais. Garante surf mesmo sem swell e tem sessão noturna, boa para quem curte surf e noite.</p>
+<dl><dt>Como ir</dt><dd>~50 min de trem até Olympic Park + caminhada</dd><dt>Custo</dt><dd>preço não conferido; veja no site do Urbnsurf</dd></dl>
+<p class="dica"><b>Dica:</b> Reserva antes: lota. Bom plano para a noite livre.</p>
+<button class="ver" data-id="urbnsurf">Ver no mapa</button>
+</div></article>
+<article class="card" id="cavalo" data-cat="trilha" data-id="cavalo">
+
+<div class="body">
+<span class="tag t-trilha">Trilhas</span>
+<h3>Cavalgada em Centennial Park</h3>
+<p>Hípica dentro do maior parque da cidade, com trilhas de 1 hora. Há centro equestre no parque. Lembra do seu interesse em cavalgada, mas é bem urbano: não espere deserto.</p>
+<dl><dt>Como ir</dt><dd>~25 min de ônibus do centro</dd><dt>Custo</dt><dd>preço não conferido; consulte o centro equestre</dd></dl>
+<p class="dica"><b>Dica:</b> Reservar antes é obrigatório. Para cavalgada de verdade (praia, montanha), só em bate-volta longo: Hunter Valley ou Blue Mountains, com tour.</p>
+<button class="ver" data-id="cavalo">Ver no mapa</button>
+</div></article>
+<article class="card" id="darling" data-cat="noite" data-id="darling">
+
+<div class="body">
+<span class="tag t-noite">Noite</span>
+<h3>Darling Harbour e Barangaroo à noite</h3>
+<p>Orla cheia de bares e restaurantes, fica ao lado do ICC. Barangaroo Reserve tem parque, vista e restaurantes. Bom depois do dia de conferência.</p>
+<dl><dt>Como ir</dt><dd>onde fica o ICC; ~20 min de trem/balsa da hospedagem</dd><dt>Custo</dt><dd>grátis</dd></dl>
+<p class="dica"><b>Dica:</b> Balsa Milsons Point ou Barangaroo liga North Sydney à orla.</p>
+<button class="ver" data-id="darling">Ver no mapa</button>
+</div></article>
+<article class="card" id="newtown" data-cat="noite" data-id="newtown">
+
+<div class="body">
+<span class="tag t-noite">Noite</span>
+<h3>Newtown (King Street): bares, música e comida</h3>
+<p>Rua cheia de bares, música ao vivo, brechós e comida de vários países. O ambiente é mais alternativo e jovem da cidade, ótimo para noite.</p>
+<dl><dt>Como ir</dt><dd>~25 min de trem (T2/T3 até Newtown)</dd><dt>Custo</dt><dd>refeição ~A$ 20 a 35</dd></dl>
+<p class="dica"><b>Dica:</b> Sexta e sábado à noite é quando tem mais movimento.</p>
+<button class="ver" data-id="newtown">Ver no mapa</button>
+</div></article>
+<article class="card" id="kingscross" data-cat="noite" data-id="kingscross">
+
+<div class="body">
+<span class="tag t-noite">Noite</span>
+<h3>Kings Cross, Darlinghurst e Oxford Street</h3>
+<p>Maior concentração de bares e boates da cidade. Oxford Street é o eixo da vida noturna e Darlinghurst tem restaurantes e cafés bons.</p>
+<dl><dt>Como ir</dt><dd>~20 min de trem (Kings Cross) </dd><dt>Custo</dt><dd>bar ~A$ 8 a 15 por drink</dd></dl>
+<p class="dica"><b>Dica:</b> Em Kings Cross, fique atento à segurança à noite; vá em grupo.</p>
+<button class="ver" data-id="kingscross">Ver no mapa</button>
+</div></article>
+<article class="card" id="abercrombie" data-cat="noite" data-id="abercrombie">
+
+<div class="body">
+<span class="tag t-noite">Noite</span>
+<h3>The Abercrombie (bar/balada 24h na Broadway)</h3>
+<p>Casa grande com vários ambientes e licença 24 horas, segundo a Time Out. Boa para sair com o grupo.</p>
+<dl><dt>Como ir</dt><dd>~25 min de trem; perto da estação Central</dd><dt>Custo</dt><dd>confira no site (varia por noite)</dd></dl>
+<p class="dica"><b>Dica:</b> Fica na Broadway, perto da estação Central.</p>
+<button class="ver" data-id="abercrombie">Ver no mapa</button>
+</div></article>
+<article class="card" id="fish" data-cat="cidade" data-id="fish">
+
+<div class="body">
+<span class="tag t-cidade">Cidade</span>
+<h3>Sydney Fish Market (almoço de frutos do mar)</h3>
+<p>Mercado de peixe grande com ostras, camarão e prato do dia a preço justo. Perto do ICC, dá para ir no almoço da conferência.</p>
+<dl><dt>Como ir</dt><dd>~20 min do ICC (light rail)</dd><dt>Custo</dt><dd>~A$ 20 a 40 por pessoa</dd></dl>
+<p class="dica"><b>Dica:</b> Vá cedo para pegar mesa ao ar livre.</p>
+<button class="ver" data-id="fish">Ver no mapa</button>
+</div></article>
+<article class="card" id="luna" data-cat="cidade" data-id="luna">
+
+<div class="body">
+<span class="tag t-cidade">Cidade</span>
+<h3>Luna Park e Milsons Point (do lado de casa)</h3>
+<p>Parque de diversões clássico embaixo da ponte, com vista da Opera House à noite. É o passeio mais perto do apartamento.</p>
+<dl><dt>Como ir</dt><dd>~15 min a pé de North Sydney</dd><dt>Custo</dt><dd>entrada do parque é grátis; brinquedos pagos</dd></dl>
+<p class="dica"><b>Dica:</b> Combina com atravessar a ponte a pé.</p>
+<button class="ver" data-id="luna">Ver no mapa</button>
+</div></article>
+</div></section>
+<footer class="nota">Fotos: Wikimedia Commons, com autor e licença no canto de cada imagem. Preços são referências de pesquisa web (2026) e podem mudar; confirme antes de reservar.</footer>
+</div>
+<script>
+const PTS=[{"id": "opera", "nome": "Opera House + Circular Quay + Royal Botanic Garden", "cat": "cidade", "lat": -33.8572, "lon": 151.2151}, {"id": "bridge", "nome": "Harbour Bridge: a pé ou BridgeClimb", "cat": "cidade", "lat": -33.8521, "lon": 151.2108}, {"id": "balsas", "nome": "Passeio de balsa pelo porto (Circular Quay)", "cat": "cidade", "lat": -33.8614, "lon": 151.2108}, {"id": "manly", "nome": "Balsa para Manly + praia de Manly", "cat": "praia", "lat": -33.7998, "lon": 151.2844}, {"id": "shelly", "nome": "Shelly Beach (snorkel) a 15 min a pé de Manly", "cat": "praia", "lat": -33.8005, "lon": 151.298}, {"id": "bondi", "nome": "Bondi Beach + piscina Bondi Icebergs", "cat": "praia", "lat": -33.8915, "lon": 151.2767}, {"id": "b2c", "nome": "Trilha costeira Bondi → Coogee (6 km)", "cat": "trilha", "lat": -33.9055, "lon": 151.265}, {"id": "coogee", "nome": "Coogee Beach", "cat": "praia", "lat": -33.9208, "lon": 151.2579}, {"id": "watsons", "nome": "Watsons Bay + The Gap (falésias) + fish and chips", "cat": "praia", "lat": -33.8457, "lon": 151.2852}, {"id": "taronga", "nome": "Taronga Zoo (vista do skyline) e trilha Bradleys Head", "cat": "cidade", "lat": -33.8438, "lon": 151.2414}, {"id": "bluemtn", "nome": "Blue Mountains: Three Sisters e Scenic World", "cat": "dia", "lat": -33.7322, "lon": 150.3122}, {"id": "rnp", "nome": "Royal National Park: Wattamolla e trilha costeira", "cat": "dia", "lat": -34.1375, "lon": 151.1175}, {"id": "cronulla", "nome": "Cronulla Beach (trem direto do centro)", "cat": "praia", "lat": -34.0551, "lon": 151.155}, {"id": "maroubra", "nome": "Maroubra Beach (surf forte)", "cat": "surf", "lat": -33.9496, "lon": 151.2567}, {"id": "freshwater", "nome": "Freshwater e Queenscliff (surf perto de Manly)", "cat": "surf", "lat": -33.7821, "lon": 151.2906}, {"id": "urbnsurf", "nome": "Urbnsurf: piscina de ondas (surf à noite)", "cat": "surf", "lat": -33.8354, "lon": 151.0673}, {"id": "cavalo", "nome": "Cavalgada em Centennial Park", "cat": "trilha", "lat": -33.8978, "lon": 151.2339}, {"id": "darling", "nome": "Darling Harbour e Barangaroo à noite", "cat": "noite", "lat": -33.8676, "lon": 151.1996}, {"id": "newtown", "nome": "Newtown (King Street): bares, música e comida", "cat": "noite", "lat": -33.8997, "lon": 151.178}, {"id": "kingscross", "nome": "Kings Cross, Darlinghurst e Oxford Street", "cat": "noite", "lat": -33.8745, "lon": 151.2222}, {"id": "abercrombie", "nome": "The Abercrombie (bar/balada 24h na Broadway)", "cat": "noite", "lat": -33.8855, "lon": 151.1945}, {"id": "fish", "nome": "Sydney Fish Market (almoço de frutos do mar)", "cat": "cidade", "lat": -33.8705, "lon": 151.1921}, {"id": "luna", "nome": "Luna Park e Milsons Point (do lado de casa)", "cat": "cidade", "lat": -33.8473, "lon": 151.2098}];
+const CASA=[-33.83595, 151.20497], ICC=[-33.8728, 151.199];
+const COR={cidade:"#7c3fc9",praia:"#0aa3b8",trilha:"#2e8b57",surf:"#e07b00",noite:"#c2417f",dia:"#6b7280"};
+const map=L.map("mapa").setView([-33.87,151.21],11);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(map);
+function icon(c,txt){return L.divIcon({className:"",html:`<div class="pin" style="background:${c}"></div>`,iconSize:[22,22],iconAnchor:[11,22],popupAnchor:[0,-20]})}
+L.marker(CASA,{icon:L.divIcon({className:"",html:'<div class="pin casa"></div>',iconSize:[22,22],iconAnchor:[11,22]})}).addTo(map).bindPopup("<b>Hospedagem</b><br>North Sydney");
+L.marker(ICC,{icon:L.divIcon({className:"",html:'<div class="pin icc"></div>',iconSize:[22,22],iconAnchor:[11,22]})}).addTo(map).bindPopup("<b>ICC Sydney (NeurIPS)</b><br>14 Darling Dr, Darling Harbour");
+const M={};
+PTS.forEach(p=>{const m=L.marker([p.lat,p.lon],{icon:icon(COR[p.cat])}).addTo(map).bindPopup(`<b>${p.nome}</b><br><a href="#${p.id}">ver detalhes</a>`);M[p.id]=m});
+const FAR=["bluemtn","rnp","cronulla","urbnsurf"];
+const all=[CASA,ICC,...PTS.filter(p=>!FAR.includes(p.id)).map(p=>[p.lat,p.lon])];
+map.fitBounds(all,{padding:[30,30]});
+document.querySelectorAll(".ver").forEach(b=>b.onclick=()=>{const p=PTS.find(x=>x.id===b.dataset.id);document.getElementById("mapa").scrollIntoView({behavior:"smooth",block:"center"});map.setView([p.lat,p.lon],13);M[p.id].openPopup()});
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+ document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));
+ const k=c.dataset.cat;
+ document.querySelectorAll(".card").forEach(cd=>cd.style.display=(k==="todos"||cd.dataset.cat===k)?"":"none");
+ PTS.forEach(p=>{if(k==="todos"||p.cat===k)M[p.id].addTo(map);else map.removeLayer(M[p.id])});
+});
+</script></body></html>
