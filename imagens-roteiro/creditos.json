@@ -18,10 +18,10 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Bondi_To_Bronte_Coastal_Walk_--_2019_--_2358.jpg"
  },
  "manly": {
-  "titulo": "2020-10-24 Manly Beach 10.jpg",
-  "autor": "Maksym Kozlenko",
-  "licenca": "CC BY-SA 4.0",
-  "pagina": "https://commons.wikimedia.org/wiki/File:2020-10-24_Manly_Beach_10.jpg"
+  "titulo": "Manly beach.jpg",
+  "autor": "Petesmiles (Wikimedia Commons)",
+  "licenca": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Manly_beach.jpg"
  },
  "shelly": {
   "titulo": "Looking over Shelly Beach and Cabbage Tree Bay in Sydney.jpg",
@@ -42,21 +42,105 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_viewed_from_Taronga_Zoo.jpg"
  },
  "bluemtn": {
-  "titulo": "Three Sisters, Blue Mountains (1).jpg",
-  "autor": "Alicia Brogan (Ali b at English Wikipedia)",
-  "licenca": "CC BY-SA 3.0",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Three_Sisters,_Blue_Mountains_(1).jpg"
+  "titulo": "Blue Mountains National Park (AU), Three Sisters -- 2019 -- 1987-9.jpg",
+  "autor": "Dietmar Rabich",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Blue_Mountains_National_Park_(AU),_Three_Sisters_--_2019_--_1987-9.jpg"
  },
  "coogee": {
-  "titulo": "Coogee Beach NSW.jpg",
-  "autor": "Simposydney",
+  "titulo": "Coogee Beach Ross Jones Memorial Pool pano.jpg",
+  "autor": "Dicklyon",
   "licenca": "CC BY-SA 4.0",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Coogee_Beach_NSW.jpg"
+  "pagina": "https://commons.wikimedia.org/wiki/File:Coogee_Beach_Ross_Jones_Memorial_Pool_pano.jpg"
  },
  "ferry": {
   "titulo": "Freshwater class ferry MV Narrabeen.jpg",
   "autor": "State Transport Regions",
   "licenca": "CC BY-SA 4.0",
   "pagina": "https://commons.wikimedia.org/wiki/File:Freshwater_class_ferry_MV_Narrabeen.jpg"
+ },
+ "b2c": {
+  "titulo": "Bondi Icebergs pool and Ben Buckler.jpg",
+  "autor": "Sgroey",
+  "licenca": "CC BY 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Bondi_Icebergs_pool_and_Ben_Buckler.jpg"
+ },
+ "luna": {
+  "titulo": "Milsons Point Sydney Luna Park (15772922965).jpg",
+  "autor": "Lenny K Photography from Sydney, Australia",
+  "licenca": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Milsons_Point_Sydney_Luna_Park_(15772922965).jpg"
+ },
+ "newtown": {
+  "titulo": "King Street Newtown December 2021.jpg",
+  "autor": "Nick-D",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:King_Street_Newtown_December_2021.jpg"
+ },
+ "darling": {
+  "titulo": "Darling Harbour Evening.Sydney. (21733550431).jpg",
+  "autor": "Bernard Spragg. NZ from Christchurch, New Zealand",
+  "licenca": "CC0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Darling_Harbour_Evening.Sydney._(21733550431).jpg"
+ },
+ "kingscross": {
+  "titulo": "Kings Cross, New South Wales-Coca Cola Nighttime view.jpg",
+  "autor": "Shkuru Afshar",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Kings_Cross,_New_South_Wales-Coca_Cola_Nighttime_view.jpg"
+ },
+ "maroubra": {
+  "titulo": "Maroubra Beach May 2023.jpg",
+  "autor": "Nick-D",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Maroubra_Beach_May_2023.jpg"
+ },
+ "fish": {
+  "titulo": "Prawns at Sydney Fish Market - 1.jpg",
+  "autor": "Maksym Kozlenko",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Prawns_at_Sydney_Fish_Market_-_1.jpg"
+ },
+ "rnp": {
+  "titulo": "Wattamolla lagoon.jpg",
+  "autor": "Wittylama",
+  "licenca": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Wattamolla_lagoon.jpg"
+ },
+ "bridge": {
+  "titulo": "Sydney Harbour Bridge (32398964005).jpg",
+  "autor": "David Stanley from Nanaimo, Canada",
+  "licenca": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge_(32398964005).jpg"
+ },
+ "balsas": {
+  "titulo": "Freshwater class ferry MV Narrabeen.jpg",
+  "autor": "State Transport Regions",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Freshwater_class_ferry_MV_Narrabeen.jpg"
+ },
+ "abercrombie": {
+  "titulo": "Abercrombie Hotel.jpg",
+  "autor": "99of9",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Abercrombie_Hotel.jpg"
+ },
+ "cronulla": {
+  "titulo": "North Cronulla Beach 1.JPG",
+  "autor": "J Bar",
+  "licenca": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:North_Cronulla_Beach_1.JPG"
+ },
+ "freshwater": {
+  "titulo": "Freshwater Beach.jpg",
+  "autor": "David Baron",
+  "licenca": "CC BY-SA 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Freshwater_Beach.jpg"
+ },
+ "cavalo": {
+  "titulo": "Centennial park in Sydney (25).jpg",
+  "autor": "Batsv",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Centennial_park_in_Sydney_(25).jpg"
  }
 }
