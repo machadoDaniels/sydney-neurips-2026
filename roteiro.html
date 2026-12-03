@@ -46,6 +46,8 @@ dt{color:var(--muted)} dd{margin:0}
 .s-banho{background:#fff4c2;color:#6b4e00;border-color:#e0b800} .s-bonita{background:#e3f1ff;color:#0b4a8a;border-color:#7fb4ec}
 @media(prefers-color-scheme:dark){.s-banho{background:#4a3b00;color:#ffe27a} .s-bonita{background:#12335a;color:#b9dcff}}
 .pin.marca{box-shadow:0 0 0 3px #ffd400,0 1px 4px rgba(0,0,0,.4)}
+.passo{display:grid;grid-template-columns:40px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.num{width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700} .passo p{margin:.2rem 0}
 .nota{font-size:.85rem;color:var(--muted)}
 .leaflet-popup-content{font:14px/1.4 system-ui}
 </style></head><body><div class="wrap">
@@ -60,6 +62,14 @@ dt{color:var(--muted)} dd{margin:0}
 </div></header>
 <section><div id="mapa" aria-label="Mapa de Sydney com os passeios"></div>
 <p class="nota">Tempos de trajeto são estimativas a partir de North Sydney por transporte público; confira na hora no app Transport NSW (TripView) ou no Google Maps.</p></section>
+<section style="display:grid;gap:14px"><h2>Trajeto de hoje: Opera House, Manly e Shelly Beach</h2>
+<p class="nota">Saindo do apartamento em North Sydney. A linha no mapa é só um desenho aproximado; tempos são estimativas (confira no app Transport NSW ou no Google Maps).</p>
+<div class="passo"><div class="num">1</div><div><h3>Apartamento → Circular Quay</h3><p>A pé pela Harbour Bridge (a passarela fica do lado leste da ponte, ~3 km, 35 a 45 min) ou trem de North Sydney até Wynyard/Circular Quay (~10 min mais a caminhada até a estação).</p></div></div>
+<div class="passo"><div class="num">2</div><div><h3>Circular Quay → Opera House</h3><p>A pé pela orla, ~10 min (700 m). Passe pelo Jardim Botânico e Mrs Macquarie&#x27;s Chair se tiver tempo.</p></div></div>
+<div class="passo"><div class="num">3</div><div><h3>Opera House → Manly (balsa)</h3><p>Volte a pé a Circular Quay (10 min) e pegue a balsa F1 para Manly (~25 min). Valor aproximado A$ 9 a 10, com cartão sem contato na entrada e na saída. Sente no lado direito para ver a Opera House.</p></div></div>
+<div class="passo"><div class="num">4</div><div><h3>Manly Wharf → Shelly Beach</h3><p>A pé pela orla (Cabbage Tree Bay), ~1,3 km, uns 20 min. Leve máscara de snorkel e protetor solar.</p></div></div>
+<p class="nota"><b>Total estimado:</b> ~3 h a 3 h30 só de deslocamento ida e volta, mais o tempo na Opera House, em Manly e no Shelly. Volte de balsa antes de escurecer; confira o último horário da balsa no cais.</p>
+</section>
 <section style="display:grid;gap:14px"><h2>Sugestão de dias</h2>
 <p class="nota">É uma proposta com todas as opções encaixadas. Troquem à vontade: nada está reservado.</p>
 <div class="dia"><div class="data">Qui 3/dez</div><div><h3>Chegada</h3><p>Pousa às 06:50, check-in da hospedagem só à tarde. Dia leve por causa do cansaço da viagem.</p><p class="links"><a href="#luna">Luna Park e Milsons Point (do lado de casa)</a> · <a href="#bridge">Harbour Bridge: a pé ou BridgeClimb</a></p></div></div>
@@ -380,11 +390,13 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,att
 function icon(c,marca){return L.divIcon({className:"",html:`<div class="pin${marca?" marca":""}" style="background:${c}"></div>`,iconSize:[22,22],iconAnchor:[11,22],popupAnchor:[0,-20]})}
 L.marker(CASA,{icon:L.divIcon({className:"",html:'<div class="pin casa"></div>',iconSize:[22,22],iconAnchor:[11,22]})}).addTo(map).bindPopup("<b>Hospedagem</b><br>North Sydney");
 L.marker(ICC,{icon:L.divIcon({className:"",html:'<div class="pin icc"></div>',iconSize:[22,22],iconAnchor:[11,22]})}).addTo(map).bindPopup("<b>ICC Sydney (NeurIPS)</b><br>14 Darling Dr, Darling Harbour");
+const ROTA=[{"modo": "ponte", "pts": [[-33.835849, 151.205196], [-33.847, 151.21], [-33.8523, 151.2108], [-33.8614, 151.2108]]}, {"modo": "pe", "pts": [[-33.8614, 151.2108], [-33.857198, 151.2151234]]}, {"modo": "balsa", "pts": [[-33.857198, 151.2151234], [-33.8614, 151.2108], [-33.855, 151.225], [-33.845, 151.25], [-33.83, 151.275], [-33.8000957, 151.2849153]]}, {"modo": "pe", "pts": [[-33.8000957, 151.2849153], [-33.8004, 151.29], [-33.8004989, 151.2980033]]}];
+const CORM={ponte:'#111',pe:'#2e8b57',balsa:'#0b6cf0'};
+ROTA.forEach(r=>L.polyline(r.pts,{color:CORM[r.modo],weight:4,opacity:.85,dashArray:r.modo==='balsa'?'8 8':null}).addTo(map));
 const M={};
 PTS.forEach(p=>{const SEL={banho:"⭐ Melhor para banho",bonita:"📸 Mais bonita"};
 const m=L.marker([p.lat,p.lon],{icon:icon(COR[p.cat],p.marca)}).addTo(map).bindPopup(`<b>${p.nome}</b>${p.marca?"<br>"+SEL[p.marca]:""}<br><a href="#${p.id}">ver detalhes</a>`);M[p.id]=m});
-const FAR=["bluemtn","rnp","cronulla","urbnsurf","dfo","whale","palm"];
-const all=[CASA,ICC,...PTS.filter(p=>!FAR.includes(p.id)).map(p=>[p.lat,p.lon])];
+const all=[CASA,ICC,[-33.7998,151.2844],[-33.8005,151.2980],[-33.8572,151.2151]];
 map.fitBounds(all,{padding:[30,30]});
 document.querySelectorAll(".ver").forEach(b=>b.onclick=()=>{const p=PTS.find(x=>x.id===b.dataset.id);document.getElementById("mapa").scrollIntoView({behavior:"smooth",block:"center"});map.setView([p.lat,p.lon],13);M[p.id].openPopup()});
 document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
