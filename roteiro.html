@@ -7,7 +7,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 :root{--bg:#f6f7fb;--fg:#15233b;--muted:#5d6b86;--card:#fff;--line:#dfe4ef;--acc:#0b6cf0;
---cidade:#7c3fc9;--praia:#0aa3b8;--trilha:#2e8b57;--surf:#e07b00;--noite:#c2417f;--dia:#6b7280}
+--cidade:#7c3fc9;--praia:#0aa3b8;--trilha:#2e8b57;--surf:#e07b00;--noite:#c2417f;--compras:#b8860b;--dia:#6b7280}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1626;--fg:#e8edf8;--muted:#9fb0cf;--card:#18223a;--line:#2a3757;--acc:#6aa5ff}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -34,7 +34,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.
 dt{color:var(--muted)} dd{margin:0}
 .tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;border-radius:6px;padding:2px 8px}
 .t-cidade{background:var(--cidade)} .t-praia{background:var(--praia)} .t-trilha{background:var(--trilha)}
-.t-surf{background:var(--surf)} .t-noite{background:var(--noite)} .t-dia{background:var(--dia)}
+.t-surf{background:var(--surf)} .t-noite{background:var(--noite)} .t-compras{background:var(--compras)} .t-dia{background:var(--dia)}
 .ver{margin-top:auto;align-self:flex-start;border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
 .pin{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .pin.casa{background:#111} .pin.icc{background:#c0392b}
@@ -67,10 +67,11 @@ dt{color:var(--muted)} dd{margin:0}
 <div class="dia"><div class="data">Dom 13/dez</div><div><h3>Manly</h3><p>Balsa até Manly, praia, Shelly Beach para snorkel e, se der tempo, Freshwater ou Queenscliff para surf.</p><p class="links"><a href="#manly">Balsa para Manly + praia de Manly</a> · <a href="#shelly">Shelly Beach (snorkel) a 15 min a pé de Manly</a> · <a href="#freshwater">Freshwater e Queenscliff (surf perto de Manly)</a></p></div></div>
 <div class="dia"><div class="data">Seg 14/dez</div><div><h3>Blue Mountains</h3><p>Primeiro trem para Katoomba (~2 h), Three Sisters e Scenic World. Dia útil é mais vazio.</p><p class="links"><a href="#bluemtn">Blue Mountains: Three Sisters e Scenic World</a></p></div></div>
 <div class="dia"><div class="data">Ter 15/dez</div><div><h3>Dia de surf e cavalo</h3><p>Maroubra ou Cronulla de manhã (aula de surf), cavalgada em Centennial Park à tarde. Royal National Park é a alternativa, mas funciona melhor com carro.</p><p class="links"><a href="#maroubra">Maroubra Beach (surf forte)</a> · <a href="#cronulla">Cronulla Beach (trem direto do centro)</a> · <a href="#cavalo">Cavalgada em Centennial Park</a> · <a href="#rnp">Royal National Park: Wattamolla e trilha costeira</a></p></div></div>
+<div class="dia"><div class="data">Sex 11/dez ou Seg 14/dez</div><div><h3>Dia de outlet (opcional)</h3><p>Birkenhead Point (balsa, meio dia, almoço na baía) para marcas de roupa. DFO Homebush só se quiser esporte e bolsa: é longe, e dá para ir na quinta à noite (até 20h).</p><p class="links"><a href="#birkenhead">Birkenhead Point (outlet à beira da baía)</a> · <a href="#dfo">DFO Homebush (outlet grande, Olympic Park)</a></p></div></div>
 <div class="dia"><div class="data">Qua 16/dez</div><div><h3>Volta</h3><p>Voo às 15:50. Check-out e saída para o aeroporto cedo; manhã leve perto de casa (Luna Park, ponte a pé) se der tempo.</p><p class="links"><a href="#luna">Luna Park e Milsons Point (do lado de casa)</a> · <a href="#bridge">Harbour Bridge: a pé ou BridgeClimb</a></p></div></div>
 </section>
 <section style="display:grid;gap:14px"><h2>Opções</h2>
-<div class="chips" id="chips"><button class="chip on" data-cat="todos">Tudo</button><button class="chip" data-cat="cidade">Cidade</button><button class="chip" data-cat="praia">Praias</button><button class="chip" data-cat="trilha">Trilhas</button><button class="chip" data-cat="surf">Surf</button><button class="chip" data-cat="noite">Noite</button><button class="chip" data-cat="dia">Bate-volta</button></div>
+<div class="chips" id="chips"><button class="chip on" data-cat="todos">Tudo</button><button class="chip" data-cat="cidade">Cidade</button><button class="chip" data-cat="praia">Praias</button><button class="chip" data-cat="trilha">Trilhas</button><button class="chip" data-cat="surf">Surf</button><button class="chip" data-cat="noite">Noite</button><button class="chip" data-cat="compras">Compras</button><button class="chip" data-cat="dia">Bate-volta</button></div>
 <div class="grid" id="grid">
 <article class="card" id="opera" data-cat="cidade" data-id="opera">
 <figure><img src="imagens-roteiro/opera.jpg" alt="Opera House + Circular Quay + Royal Botanic Garden" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg">Benh LIEU SONG (Flickr)</a> · CC BY-SA 4.0</figcaption></figure>
@@ -282,6 +283,26 @@ dt{color:var(--muted)} dd{margin:0}
 <p class="dica"><b>Dica:</b> Fica na Broadway, perto da estação Central.</p>
 <button class="ver" data-id="abercrombie">Ver no mapa</button>
 </div></article>
+<article class="card" id="birkenhead" data-cat="compras" data-id="birkenhead">
+<figure><img src="imagens-roteiro/birkenhead.jpg" alt="Birkenhead Point (outlet à beira da baía)" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Birkenhead_Point_Brand_Outlet_September_2020.jpg">Nick-D</a> · CC BY-SA 4.0</figcaption></figure>
+<div class="body">
+<span class="tag t-compras">Compras</span>
+<h3>Birkenhead Point (outlet à beira da baía)</h3>
+<p>Cerca de 90 lojas e 20 cafés em uma antiga fábrica na beira da baía: Calvin Klein, Tommy Hilfiger, Michael Kors, BOSS, Guess, Armani Outlet, The North Face, R. M. Williams, Puma, Fila. É o mais perto da cidade e combina com almoço à beira d&#x27;água.</p>
+<dl><dt>Como ir</dt><dd>~11 km (16 min de carro); sem carro: balsa ou ônibus (500/504/506/515/518/520/M50/M52 de Town Hall ou Circular Quay), uns 45 a 60 min no total (estimativa)</dd><dt>Custo</dt><dd>entrada grátis; 3 h de estacionamento grátis</dd></dl>
+<p class="dica"><b>Dica:</b> Horário: seg a qua e sex 10h-17h30, quinta 10h-19h30, sáb 9h-18h, dom 10h-18h (guia, nov/2026; confira antes). Dia sem conferência: 13 ou 15/dez.</p>
+<button class="ver" data-id="birkenhead">Ver no mapa</button>
+</div></article>
+<article class="card" id="dfo" data-cat="compras" data-id="dfo">
+<figure><img src="imagens-roteiro/dfo.jpg" alt="DFO Homebush (outlet grande, Olympic Park)" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Exterior_of_DFO_Homebush_July_2022.jpg">Nick-D</a> · CC BY-SA 4.0</figcaption></figure>
+<div class="body">
+<span class="tag t-compras">Compras</span>
+<h3>DFO Homebush (outlet grande, Olympic Park)</h3>
+<p>Cerca de 80 a 100 lojas em dois andares: Nike, Adidas, Puma, Under Armour, Calvin Klein, Tommy Hilfiger, Coach, Michael Kors, Kate Spade, Polo Ralph Lauren, Fossil e Converse. Melhor para esporte e bolsa; reserve 3 horas ou mais.</p>
+<dl><dt>Como ir</dt><dd>~21 km (23 min de carro); sem carro: trem até Strathfield + ônibus 526 (menos de 10 min), uns 60 a 75 min no total (estimativa)</dd><dt>Custo</dt><dd>entrada grátis; 2 h de estacionamento grátis</dd></dl>
+<p class="dica"><b>Dica:</b> Horário geralmente 10h-18h, quinta até 20h. Outlet tem coleção passada e sobra de estoque: compare com o preço do Brasil antes de comprar.</p>
+<button class="ver" data-id="dfo">Ver no mapa</button>
+</div></article>
 <article class="card" id="fish" data-cat="cidade" data-id="fish">
 <figure><img src="imagens-roteiro/fish.jpg" alt="Sydney Fish Market (almoço de frutos do mar)" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Prawns_at_Sydney_Fish_Market_-_1.jpg">Maksym Kozlenko</a> · CC BY-SA 4.0</figcaption></figure>
 <div class="body">
@@ -306,9 +327,9 @@ dt{color:var(--muted)} dd{margin:0}
 <footer class="nota">Fotos: Wikimedia Commons, com autor e licença no canto de cada imagem. Preços são referências de pesquisa web (2026) e podem mudar; confirme antes de reservar.</footer>
 </div>
 <script>
-const PTS=[{"id": "opera", "nome": "Opera House + Circular Quay + Royal Botanic Garden", "cat": "cidade", "lat": -33.8572, "lon": 151.2151}, {"id": "bridge", "nome": "Harbour Bridge: a pé ou BridgeClimb", "cat": "cidade", "lat": -33.8521, "lon": 151.2108}, {"id": "balsas", "nome": "Passeio de balsa pelo porto (Circular Quay)", "cat": "cidade", "lat": -33.8614, "lon": 151.2108}, {"id": "manly", "nome": "Balsa para Manly + praia de Manly", "cat": "praia", "lat": -33.7998, "lon": 151.2844}, {"id": "shelly", "nome": "Shelly Beach (snorkel) a 15 min a pé de Manly", "cat": "praia", "lat": -33.8005, "lon": 151.298}, {"id": "bondi", "nome": "Bondi Beach + piscina Bondi Icebergs", "cat": "praia", "lat": -33.8915, "lon": 151.2767}, {"id": "b2c", "nome": "Trilha costeira Bondi → Coogee (6 km)", "cat": "trilha", "lat": -33.9055, "lon": 151.265}, {"id": "coogee", "nome": "Coogee Beach", "cat": "praia", "lat": -33.9208, "lon": 151.2579}, {"id": "watsons", "nome": "Watsons Bay + The Gap (falésias) + fish and chips", "cat": "praia", "lat": -33.8457, "lon": 151.2852}, {"id": "taronga", "nome": "Taronga Zoo (vista do skyline) e trilha Bradleys Head", "cat": "cidade", "lat": -33.8438, "lon": 151.2414}, {"id": "bluemtn", "nome": "Blue Mountains: Three Sisters e Scenic World", "cat": "dia", "lat": -33.7322, "lon": 150.3122}, {"id": "rnp", "nome": "Royal National Park: Wattamolla e trilha costeira", "cat": "dia", "lat": -34.1375, "lon": 151.1175}, {"id": "cronulla", "nome": "Cronulla Beach (trem direto do centro)", "cat": "praia", "lat": -34.0551, "lon": 151.155}, {"id": "maroubra", "nome": "Maroubra Beach (surf forte)", "cat": "surf", "lat": -33.9496, "lon": 151.2567}, {"id": "freshwater", "nome": "Freshwater e Queenscliff (surf perto de Manly)", "cat": "surf", "lat": -33.7821, "lon": 151.2906}, {"id": "urbnsurf", "nome": "Urbnsurf: piscina de ondas (surf à noite)", "cat": "surf", "lat": -33.8354, "lon": 151.0673}, {"id": "cavalo", "nome": "Cavalgada em Centennial Park", "cat": "trilha", "lat": -33.8978, "lon": 151.2339}, {"id": "darling", "nome": "Darling Harbour e Barangaroo à noite", "cat": "noite", "lat": -33.8676, "lon": 151.1996}, {"id": "newtown", "nome": "Newtown (King Street): bares, música e comida", "cat": "noite", "lat": -33.8997, "lon": 151.178}, {"id": "kingscross", "nome": "Kings Cross, Darlinghurst e Oxford Street", "cat": "noite", "lat": -33.8745, "lon": 151.2222}, {"id": "abercrombie", "nome": "The Abercrombie (bar/balada 24h na Broadway)", "cat": "noite", "lat": -33.8855, "lon": 151.1945}, {"id": "fish", "nome": "Sydney Fish Market (almoço de frutos do mar)", "cat": "cidade", "lat": -33.8705, "lon": 151.1921}, {"id": "luna", "nome": "Luna Park e Milsons Point (do lado de casa)", "cat": "cidade", "lat": -33.8473, "lon": 151.2098}];
-const CASA=[-33.83595, 151.20497], ICC=[-33.8728, 151.199];
-const COR={cidade:"#7c3fc9",praia:"#0aa3b8",trilha:"#2e8b57",surf:"#e07b00",noite:"#c2417f",dia:"#6b7280"};
+const PTS=[{"id": "opera", "nome": "Opera House + Circular Quay + Royal Botanic Garden", "cat": "cidade", "lat": -33.8572, "lon": 151.2151}, {"id": "bridge", "nome": "Harbour Bridge: a pé ou BridgeClimb", "cat": "cidade", "lat": -33.8521, "lon": 151.2108}, {"id": "balsas", "nome": "Passeio de balsa pelo porto (Circular Quay)", "cat": "cidade", "lat": -33.8614, "lon": 151.2108}, {"id": "manly", "nome": "Balsa para Manly + praia de Manly", "cat": "praia", "lat": -33.7998, "lon": 151.2844}, {"id": "shelly", "nome": "Shelly Beach (snorkel) a 15 min a pé de Manly", "cat": "praia", "lat": -33.8005, "lon": 151.298}, {"id": "bondi", "nome": "Bondi Beach + piscina Bondi Icebergs", "cat": "praia", "lat": -33.8915, "lon": 151.2767}, {"id": "b2c", "nome": "Trilha costeira Bondi → Coogee (6 km)", "cat": "trilha", "lat": -33.9055, "lon": 151.265}, {"id": "coogee", "nome": "Coogee Beach", "cat": "praia", "lat": -33.9208, "lon": 151.2579}, {"id": "watsons", "nome": "Watsons Bay + The Gap (falésias) + fish and chips", "cat": "praia", "lat": -33.8457, "lon": 151.2852}, {"id": "taronga", "nome": "Taronga Zoo (vista do skyline) e trilha Bradleys Head", "cat": "cidade", "lat": -33.8438, "lon": 151.2414}, {"id": "bluemtn", "nome": "Blue Mountains: Three Sisters e Scenic World", "cat": "dia", "lat": -33.7322, "lon": 150.3122}, {"id": "rnp", "nome": "Royal National Park: Wattamolla e trilha costeira", "cat": "dia", "lat": -34.1375, "lon": 151.1175}, {"id": "cronulla", "nome": "Cronulla Beach (trem direto do centro)", "cat": "praia", "lat": -34.0551, "lon": 151.155}, {"id": "maroubra", "nome": "Maroubra Beach (surf forte)", "cat": "surf", "lat": -33.9496, "lon": 151.2567}, {"id": "freshwater", "nome": "Freshwater e Queenscliff (surf perto de Manly)", "cat": "surf", "lat": -33.7821, "lon": 151.2906}, {"id": "urbnsurf", "nome": "Urbnsurf: piscina de ondas (surf à noite)", "cat": "surf", "lat": -33.8354, "lon": 151.0673}, {"id": "cavalo", "nome": "Cavalgada em Centennial Park", "cat": "trilha", "lat": -33.8978, "lon": 151.2339}, {"id": "darling", "nome": "Darling Harbour e Barangaroo à noite", "cat": "noite", "lat": -33.8676, "lon": 151.1996}, {"id": "newtown", "nome": "Newtown (King Street): bares, música e comida", "cat": "noite", "lat": -33.8997, "lon": 151.178}, {"id": "kingscross", "nome": "Kings Cross, Darlinghurst e Oxford Street", "cat": "noite", "lat": -33.8745, "lon": 151.2222}, {"id": "abercrombie", "nome": "The Abercrombie (bar/balada 24h na Broadway)", "cat": "noite", "lat": -33.8855, "lon": 151.1945}, {"id": "birkenhead", "nome": "Birkenhead Point (outlet à beira da baía)", "cat": "compras", "lat": -33.8557765, "lon": 151.1626619}, {"id": "dfo", "nome": "DFO Homebush (outlet grande, Olympic Park)", "cat": "compras", "lat": -33.8553621, "lon": 151.0767503}, {"id": "fish", "nome": "Sydney Fish Market (almoço de frutos do mar)", "cat": "cidade", "lat": -33.8705, "lon": 151.1921}, {"id": "luna", "nome": "Luna Park e Milsons Point (do lado de casa)", "cat": "cidade", "lat": -33.8473, "lon": 151.2098}];
+const CASA=[-33.835849, 151.205196], ICC=[-33.8728, 151.199];
+const COR={cidade:"#7c3fc9",praia:"#0aa3b8",trilha:"#2e8b57",surf:"#e07b00",noite:"#c2417f",compras:"#b8860b",dia:"#6b7280"};
 const map=L.map("mapa").setView([-33.87,151.21],11);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(map);
 function icon(c,txt){return L.divIcon({className:"",html:`<div class="pin" style="background:${c}"></div>`,iconSize:[22,22],iconAnchor:[11,22],popupAnchor:[0,-20]})}
@@ -316,7 +337,7 @@ L.marker(CASA,{icon:L.divIcon({className:"",html:'<div class="pin casa"></div>',
 L.marker(ICC,{icon:L.divIcon({className:"",html:'<div class="pin icc"></div>',iconSize:[22,22],iconAnchor:[11,22]})}).addTo(map).bindPopup("<b>ICC Sydney (NeurIPS)</b><br>14 Darling Dr, Darling Harbour");
 const M={};
 PTS.forEach(p=>{const m=L.marker([p.lat,p.lon],{icon:icon(COR[p.cat])}).addTo(map).bindPopup(`<b>${p.nome}</b><br><a href="#${p.id}">ver detalhes</a>`);M[p.id]=m});
-const FAR=["bluemtn","rnp","cronulla","urbnsurf"];
+const FAR=["bluemtn","rnp","cronulla","urbnsurf","dfo"];
 const all=[CASA,ICC,...PTS.filter(p=>!FAR.includes(p.id)).map(p=>[p.lat,p.lon])];
 map.fitBounds(all,{padding:[30,30]});
 document.querySelectorAll(".ver").forEach(b=>b.onclick=()=>{const p=PTS.find(x=>x.id===b.dataset.id);document.getElementById("mapa").scrollIntoView({behavior:"smooth",block:"center"});map.setView([p.lat,p.lon],13);M[p.id].openPopup()});
